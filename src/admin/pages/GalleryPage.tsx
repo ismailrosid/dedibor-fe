@@ -91,16 +91,16 @@ export const GalleryPage: React.FC = () => {
           <Loader2 size={24} className="text-blue-500 animate-spin" />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start">
           {filtered.map((item) => {
             const mainImg = item.images.find((i) => i.is_main) ?? item.images[0];
             return (
               <div key={item.id} className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-slate-300 transition-colors">
-                <div className="aspect-video bg-slate-100 relative">
+                <div className="w-full bg-slate-100 relative">
                   {mainImg ? (
-                    <img src={mainImg.image_url} alt={mainImg.alt_text ?? item.title} className="w-full h-full object-cover" />
+                    <img src={mainImg.image_url} alt={mainImg.alt_text ?? item.title} className="w-full h-auto max-w-full block" />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-slate-400">
+                    <div className="w-full aspect-video flex flex-col items-center justify-center gap-2 text-slate-400">
                       <ImageIcon size={28} />
                       <p className="text-xs">Belum ada foto</p>
                     </div>
