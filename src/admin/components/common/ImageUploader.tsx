@@ -28,42 +28,43 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       const toAdd = Array.from(files).slice(0, maxFiles - value.length);
       if (!toAdd.length) return;
 
-      const previews: UploadedFile[] = toAdd.map((f) => ({
+      const previews: UploadedFile[] = toAdd.map((f, i) => ({
         file: f,
         preview: URL.createObjectURL(f),
         name: f.name,
         alt_text: '',
-        is_main: value.length === 0,
+        is_main: value.length === 0 && i === 0,
         uploaded: false,
         progress: 0,
       }));
 
-      const updated = [...value, ...previews];
-      onChange(updated);
+      let current = [...value, ...previews];
+      onChange(current);
 
       // Upload each file
       for (let i = 0; i < previews.length; i++) {
         const idx = value.length + i;
         try {
           const media = await mediaService.upload(previews[i].file!, previews[i].alt_text, (pct) => {
-            const copy = [...updated];
-            copy[idx] = { ...copy[idx], progress: pct };
-            onChange(copy);
+            current = current.map((item, j) => (j === idx ? { ...item, progress: pct } : item));
+            onChange(current);
           });
-          const copy = [...updated];
-          copy[idx] = {
-            ...copy[idx],
-            id: media.id,
-            uploaded: true,
-            progress: 100,
-            r2_key: media.r2_key,
-            public_url: media.public_url,
-          };
-          onChange(copy);
+          current = current.map((item, j) =>
+            j === idx
+              ? {
+                  ...item,
+                  id: media.id,
+                  uploaded: true,
+                  progress: 100,
+                  r2_key: media.r2_key,
+                  public_url: media.public_url,
+                }
+              : item
+          );
+          onChange(current);
         } catch {
-          const copy = [...updated];
-          copy[idx] = { ...copy[idx], error: 'Gagal upload' };
-          onChange(copy);
+          current = current.map((item, j) => (j === idx ? { ...item, error: 'Gagal upload' } : item));
+          onChange(current);
           toast.error(`Gagal upload: ${previews[i].name}`);
         }
       }

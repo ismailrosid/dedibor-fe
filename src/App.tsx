@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import AreaLayananPage from './pages/AreaLayananPage';
 import LocalSeoAreaPage from './pages/LocalSeoAreaPage';
 import NotFoundPage from './pages/NotFoundPage';
+import { AdminQuickSwitch } from './components/common/AdminQuickSwitch';
 
 // Admin Dashboard
 import { AdminLayout } from './admin/layouts/AdminLayout';
@@ -36,6 +37,7 @@ export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <AdminQuickSwitch />
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<HomePage />} />

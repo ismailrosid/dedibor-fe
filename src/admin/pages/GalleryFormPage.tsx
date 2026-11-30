@@ -79,8 +79,8 @@ export const GalleryFormPage: React.FC = () => {
     const el = descRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.max(el.scrollHeight, 84)}px`;
-  }, [form.description]);
+    el.style.height = `${Math.max(el.scrollHeight + 4, 84)}px`;
+  }, [form.description, loading]);
 
   // Load initial provinces
   useEffect(() => {
@@ -556,7 +556,7 @@ export const GalleryFormPage: React.FC = () => {
               readOnly
               rows={3}
               placeholder="Klik 'Bantu AI' untuk membuat deskripsi, lalu revisi melalui kolom di bawah..."
-              className={`w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border bg-slate-50 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none resize-none overflow-hidden cursor-default min-h-[84px] ${
+              className={`w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border bg-slate-50 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none resize-none overflow-y-auto cursor-default min-h-[84px] ${
                 errors.description ? 'border-red-400' : 'border-slate-200'
               }`}
             />
