@@ -5,6 +5,7 @@
 export interface AdminUser {
   id: number;
   name: string;
+  username?: string;
   email: string;
   role: 'super_admin' | 'admin';
   avatar_url?: string;
@@ -20,7 +21,7 @@ export interface AuthState {
 }
 
 export interface LoginCredentials {
-  email: string;
+  username: string;
   password: string;
 }
 

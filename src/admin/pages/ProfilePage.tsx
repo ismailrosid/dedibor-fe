@@ -10,6 +10,7 @@ export const ProfilePage: React.FC = () => {
 
   const [form, setForm] = useState({
     name: user?.name ?? '',
+    username: user?.username ?? '',
     email: user?.email ?? '',
     password: '',
     password_confirmation: '',
@@ -28,7 +29,11 @@ export const ProfilePage: React.FC = () => {
     }
     setSaving(true);
     try {
-      const payload: Record<string, string> = { name: form.name, email: form.email };
+      const payload: Record<string, string> = {
+        name: form.name,
+        username: form.username,
+        email: form.email,
+      };
       if (form.password) {
         payload.password = form.password;
         payload.password_confirmation = form.password_confirmation;
@@ -60,7 +65,9 @@ export const ProfilePage: React.FC = () => {
         </div>
         <div className="min-w-0">
           <p className="font-semibold text-sm sm:text-base text-slate-800 truncate">{user?.name}</p>
-          <p className="text-xs sm:text-sm text-slate-500 truncate">{user?.email}</p>
+          <p className="text-xs sm:text-sm text-slate-500 truncate">
+            {user?.username ? `@${user.username} · ` : ''}{user?.email}
+          </p>
           <span className="text-[11px] sm:text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 mt-1 inline-block capitalize">
             {user?.role?.replace('_', ' ') ?? 'admin'}
           </span>
@@ -75,6 +82,17 @@ export const ProfilePage: React.FC = () => {
           <input
             name="name"
             value={form.name}
+            onChange={handleChange}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">Username</label>
+          <input
+            name="username"
+            value={form.username}
             onChange={handleChange}
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
             required

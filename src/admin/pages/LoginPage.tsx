@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 export const LoginPage: React.FC = () => {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const setAuth = useAuthStore((s) => s.setAuth);
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -17,19 +17,19 @@ export const LoginPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !password) {
-      toast.error('Email dan password wajib diisi.');
+    if (!username.trim() || !password) {
+      toast.error('Username dan password wajib diisi.');
       return;
     }
     setLoading(true);
     try {
-      const { user, token } = await authService.login({ email, password });
+      const { user, token } = await authService.login({ username: username.trim(), password });
       setAuth(user, token);
       toast.success(`Selamat datang, ${user.name}!`);
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-        'Email atau password salah.';
+        'Username atau password salah.';
       toast.error(msg);
     } finally {
       setLoading(false);
@@ -62,15 +62,15 @@ export const LoginPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                Email
+                Username
               </label>
               <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@dedibor.com"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="admin"
                 required
-                autoComplete="email"
+                autoComplete="username"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
               />
             </div>
