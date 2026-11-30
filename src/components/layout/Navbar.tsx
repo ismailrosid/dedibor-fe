@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { PhoneCall, Menu, X, Phone } from 'lucide-react';
 import { CompanyProfile } from '../../types';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
@@ -8,17 +9,29 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ company }) => {
+  const location = useLocation();
+  const isAreaLayananPage = location.pathname.startsWith('/area-layanan');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('beranda');
+  const [activeSection, setActiveSection] = useState(isAreaLayananPage ? 'area-layanan' : 'beranda');
 
   useEffect(() => {
+    if (isAreaLayananPage) {
+      setActiveSection('area-layanan');
+    } else if (location.hash) {
+      setActiveSection(location.hash.replace('#', ''));
+    } else {
+      setActiveSection('beranda');
+    }
+
     const handleScroll = () => {
       if (window.scrollY > 30) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
       }
+
+      if (isAreaLayananPage) return;
 
       // Deteksi section aktif
       const sections = ['beranda', 'tentang-kami', 'layanan', 'keunggulan', 'galeri', 'faq', 'kontak'];
@@ -39,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({ company }) => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isAreaLayananPage, location.hash]);
 
   const navLinks = [
     { name: 'Beranda', href: '/#beranda', id: 'beranda' },
@@ -169,7 +182,11 @@ export const Navbar: React.FC<NavbarProps> = ({ company }) => {
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="text-base font-semibold text-slate-800 hover:text-brand-blue py-2 px-3 rounded-lg hover:bg-slate-50 transition"
+                    className={`text-base font-semibold py-2 px-3 rounded-lg transition ${
+                      activeSection === link.id
+                        ? 'text-brand-blue bg-sky-50'
+                        : 'text-slate-800 hover:text-brand-blue hover:bg-slate-50'
+                    }`}
                   >
                     {link.name}
                   </a>
