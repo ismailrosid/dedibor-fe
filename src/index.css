@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary-dark: #0B192C;
+    --color-primary-navy: #1E3E62;
+    --color-primary-blue: #0284C7;
+    --color-blue-vibrant: #2563EB;
+    --color-blue-light: #E0F2FE;
+    --color-accent-amber: #F59E0B;
+    --color-accent-emerald: #10B981;
+    --color-gray-50: #F8FAFC;
+    --color-gray-100: #F1F5F9;
+    --color-gray-200: #E2E8F0;
+    --color-gray-300: #CBD5E1;
+    --color-gray-400: #94A3B8;
+    --color-gray-600: #475569;
+    --color-gray-700: #334155;
+    --color-gray-900: #0F172A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--color-gray-900);
+    background-color: #FFFFFF;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle Technical Grid Background for Engineering Aesthetic */
+.bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.4) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-tech-grid-dark {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Hero Section Overlay Gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(11, 25, 44, 0.94) 0%, rgba(30, 62, 98, 0.88) 60%, rgba(2, 132, 199, 0.75) 100%);
+}
+
+/* Custom Card Hover Elevations */
+.hover-lift {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px -4px rgba(11, 25, 44, 0.12), 0 6px 12px -2px rgba(11, 25, 44, 0.06);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+/* Navigation Active Link Indicator */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-primary-blue);
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+.nav-link.active {
+  color: var(--color-primary-blue);
+  font-weight: 600;
+}
+
+/* Pulse Animation for Live Status / WhatsApp Indicator */
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s infinite ease-in-out;
+}
+
+/* Floating WhatsApp Button Pulse */
+.wa-float-btn {
+  box-shadow: 0 10px 25px -3px rgba(37, 211, 102, 0.4), 0 4px 6px -2px rgba(37, 211, 102, 0.2);
+}
+.wa-float-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+}

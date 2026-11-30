@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Jangan rewrite file atau folder yang memang ada
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Arahkan semua route React Router (termasuk /admin/* dan /area-layanan/*) ke index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
