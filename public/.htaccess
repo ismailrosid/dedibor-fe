@@ -2,6 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Redirect www.dedibor.com ke dedibor.com (301) agar canonical konsisten
+  RewriteCond %{HTTP_HOST} ^www\.dedibor\.com$ [NC]
+  RewriteRule ^(.*)$ https://dedibor.com/$1 [R=301,L]
+
   # Redirect /index.html langsung ke / (301) agar Google hanya mengindex https://dedibor.com/
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
   RewriteRule ^index\.html$ / [R=301,L]
