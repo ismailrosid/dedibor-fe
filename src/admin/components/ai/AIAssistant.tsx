@@ -19,6 +19,7 @@ const pageContextMap: Record<string, string> = {
   '/admin/area-layanan': 'halaman Area Layanan DEDI BOR (Kabupaten Bogor dan sekitarnya)',
   '/admin/pengaturan': 'halaman Pengaturan Umum website DEDI BOR',
   '/admin/profil': 'halaman Profil Admin',
+  '/admin/analisis': 'halaman Analisis Pengunjung website DEDI BOR',
 };
 
 const quickPrompts = [

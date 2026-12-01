@@ -5,6 +5,7 @@ import AreaLayananPage from './pages/AreaLayananPage';
 import LocalSeoAreaPage from './pages/LocalSeoAreaPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { AdminQuickSwitch } from './components/common/AdminQuickSwitch';
+import { PageTracker } from './components/common/PageTracker';
 
 // Admin Dashboard
 import { AdminLayout } from './admin/layouts/AdminLayout';
@@ -21,6 +22,7 @@ import { ContentPage } from './admin/pages/ContentPage';
 import { InquiriesPage } from './admin/pages/InquiriesPage';
 import { SettingsPage } from './admin/pages/SettingsPage';
 import { ProfilePage } from './admin/pages/ProfilePage';
+import { AnalyticsPage } from './admin/pages/AnalyticsPage';
 
 // Helper komponen untuk memastikan setiap navigasi rute dimulai dari posisi teratas
 const ScrollToTop: React.FC = () => {
@@ -37,6 +39,7 @@ export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <PageTracker />
       <AdminQuickSwitch />
       <Routes>
         {/* Public Routes */}
@@ -65,6 +68,7 @@ export const App: React.FC = () => {
           <Route path="pelanggan" element={<InquiriesPage />} />
           <Route path="pengaturan" element={<SettingsPage />} />
           <Route path="profil" element={<ProfilePage />} />
+          <Route path="analisis" element={<AnalyticsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

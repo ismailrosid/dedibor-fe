@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
+  BarChart3,
   // Wrench,
   // MapPin,
   Image,
@@ -24,6 +25,7 @@ interface NavItem {
 
 const mainNav: NavItem[] = [
   { label: 'Dasbor', to: '/admin/dasbor', icon: <LayoutDashboard size={18} /> },
+  { label: 'Analisis', to: '/admin/analisis', icon: <BarChart3 size={18} /> },
   // { label: 'Layanan', to: '/admin/layanan', icon: <Wrench size={18} /> },
   // { label: 'Area Layanan', to: '/admin/area-layanan', icon: <MapPin size={18} /> },
   { label: 'Galeri Pekerjaan', to: '/admin/galeri', icon: <Image size={18} /> },

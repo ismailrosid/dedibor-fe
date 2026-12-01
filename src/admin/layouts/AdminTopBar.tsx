@@ -13,6 +13,7 @@ const pageTitles: Record<string, string> = {
   '/admin/pelanggan': 'Calon Pelanggan',
   '/admin/pengaturan': 'Pengaturan Umum',
   '/admin/profil': 'Profil Admin',
+  '/admin/analisis': 'Analisis Pengunjung',
 };
 
 interface AdminTopBarProps {
