@@ -5,9 +5,9 @@ export const companyData: CompanyProfile = {
   tagline: "Spesialis Pengeboran Air Tanah & Grounding System Profesional",
   logoUrl: "/logo.jpg",
   foundedYear: 2012,
-  phoneDisplay: "+62 813-8433-4407",
-  phoneRaw: "6281384334407",
-  whatsappNumber: "6281384334407",
+  phoneDisplay: "+62 813-8311-2047",
+  phoneRaw: "6281383112047",
+  whatsappNumber: "6281383112047",
   email: "info@dedibor.com",
   address: {
     street: "Kp. Pabuaran, RT.02 / RW.12 No. 103",

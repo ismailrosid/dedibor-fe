@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ProvinceItem, CompanyProfile, AreaTier } from '../types';
 import { areasService, companyService } from '../services';
+import { localSeoAreas } from '../data/areasData';
 import { TopBar } from '../components/layout/TopBar';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
@@ -351,6 +352,35 @@ export const AreaLayananPage: React.FC = () => {
 
                 </div>
               ))}
+            </div>
+
+            {/* Direct Internal Links to All Local SEO Area & Cluster Pages */}
+            <div className="mt-14 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <div className="mb-5">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                  Halaman Layanan Pengeboran Air &amp; Service Pompa per Wilayah
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  Pilih daerah, desa, atau perumahan Anda untuk melihat estimasi kedalaman sumur dan rekomendasi pompa.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {Object.values(localSeoAreas).map((item) => (
+                  <Link
+                    key={item.slug}
+                    to={`/area-layanan/${item.slug}`}
+                    className="group flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-brand-blue hover:bg-sky-50/50 transition"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-brand-blue truncate">
+                        Pengeboran &amp; Pompa {item.name}
+                      </p>
+                      <p className="text-[11px] text-slate-500 truncate">{item.parentRegion}</p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-brand-blue shrink-0 ml-2" />
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* Bottom Call to Action for Consultation */}

@@ -28,7 +28,7 @@ export const faqsData: FaqItem[] = [
   {
     id: "faq-5",
     question: "Bagaimana cara melakukan konsultasi dan pemesanan?",
-    answer: "Sangat mudah! Anda cukup menghubungi kami melalui WhatsApp di +62 813-8433-4407 (081384334407) atau klik tombol 'Konsultasi Sekarang' di website ini. Sampaikan kebutuhan Anda, alamat lokasi proyek, dan kendala yang dihadapi. Tim teknis kami akan memberikan konsultasi solusi dan jadwal survei lokasi secara cepat.",
+    answer: "Sangat mudah! Anda cukup menghubungi kami melalui WhatsApp di +62 813-8311-2047 (081383112047) atau klik tombol 'Konsultasi Sekarang' di website ini. Sampaikan kebutuhan Anda, alamat lokasi proyek, dan kendala yang dihadapi. Tim teknis kami akan memberikan konsultasi solusi dan jadwal survei lokasi secara cepat.",
     order: 5
   }
 ];

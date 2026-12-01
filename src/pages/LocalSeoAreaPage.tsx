@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { LocalSeoAreaContent, CompanyProfile, ServiceItem } from '../types';
 import { areasService, companyService, servicesService } from '../services';
+import { localSeoAreas } from '../data/areasData';
 import { TopBar } from '../components/layout/TopBar';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
@@ -52,12 +53,56 @@ export const LocalSeoAreaPage: React.FC = () => {
       if (areaRes) {
         setArea(areaRes);
         document.title = areaRes.title;
-        
-        // Update meta description tag dynamically
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-          metaDesc.setAttribute('content', areaRes.metaDescription);
+
+        const canonicalUrl = `https://dedibor.com/area-layanan/${areaRes.slug}`;
+
+        const setMeta = (selector: string, attr: string, value: string) => {
+          const el = document.querySelector(selector);
+          if (el) el.setAttribute(attr, value);
+        };
+
+        setMeta('meta[name="description"]', 'content', areaRes.metaDescription);
+        setMeta('meta[property="og:title"]', 'content', areaRes.title);
+        setMeta('meta[property="og:description"]', 'content', areaRes.metaDescription);
+        setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+
+        let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+        if (!canonicalEl) {
+          canonicalEl = document.createElement('link');
+          canonicalEl.setAttribute('rel', 'canonical');
+          document.head.appendChild(canonicalEl);
         }
+        canonicalEl.setAttribute('href', canonicalUrl);
+
+        // Inject Schema.org LocalBusiness + Service JSON-LD for this area
+        const existingJsonLd = document.getElementById('local-seo-jsonld');
+        if (existingJsonLd) existingJsonLd.remove();
+        const script = document.createElement('script');
+        script.id = 'local-seo-jsonld';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: areaRes.h1,
+          description: areaRes.metaDescription,
+          url: canonicalUrl,
+          areaServed: [areaRes.name, ...areaRes.coveredDistrictsOrVillages],
+          provider: {
+            '@type': 'GeneralContractor',
+            name: 'DEDI BOR',
+            telephone: '+6281383112047',
+            url: 'https://dedibor.com/',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'Kp. Pabuaran, RT.02 / RW.12 No. 103, Cikeas Udik',
+              addressLocality: 'Kec. Gunung Putri, Kabupaten Bogor',
+              addressRegion: 'Jawa Barat',
+              postalCode: '16456',
+              addressCountry: 'ID',
+            },
+          },
+        });
+        document.head.appendChild(script);
       } else {
         setArea(null);
       }
@@ -65,6 +110,10 @@ export const LocalSeoAreaPage: React.FC = () => {
     };
 
     loadData();
+
+    return () => {
+      document.getElementById('local-seo-jsonld')?.remove();
+    };
   }, [slug, navigate]);
 
   if (isLoading) {
@@ -281,7 +330,7 @@ export const LocalSeoAreaPage: React.FC = () => {
                 Layanan Tersedia
               </SectionBadge>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
-                Layanan DEDI BOR di {area.name}
+                Layanan Pengeboran Air &amp; Service Pompa di {area.name}
               </h2>
               <p className="text-slate-600 text-sm">
                 Semua layanan kami dikerjakan langsung oleh teknisi berpengalaman dengan mesin berstandar konstruksi.
@@ -328,6 +377,62 @@ export const LocalSeoAreaPage: React.FC = () => {
                   </a>
                 </div>
               ))}
+            </div>
+
+            {/* Local FAQ & Nearby Area Internal Links */}
+            <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mb-4">
+                  Pertanyaan Umum Pengeboran &amp; Service Pompa {area.name}
+                </h2>
+                <div className="space-y-4 text-xs sm:text-sm">
+                  <div className="border-b border-slate-100 pb-3">
+                    <h3 className="font-bold text-slate-800 mb-1">
+                      Berapa estimasi kedalaman pengeboran sumur bor di {area.name}?
+                    </h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Rata-rata pengeboran air tanah di wilayah {area.name} berkisar antara {area.typicalDepth}, disesuaikan dengan kondisi lapisan tanah setempat agar air tetap jernih dan lancar.
+                    </p>
+                  </div>
+                  <div className="border-b border-slate-100 pb-3">
+                    <h3 className="font-bold text-slate-800 mb-1">
+                      Apakah DEDI BOR melayani service pompa air panggilan ke {area.name}?
+                    </h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Ya, teknisi kami melayani panggilan service pompa air jet pump dan pompa satelit submersible di seluruh area {area.name} ({area.coveredDistrictsOrVillages.slice(0, 4).join(', ')} dan sekitarnya).
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-800 mb-1">
+                      Pompa air apa yang direkomendasikan untuk wilayah {area.name}?
+                    </h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Untuk kondisi tanah di {area.name}, kami umumnya merekomendasikan {area.recommendedPump} agar debit air optimal dan hemat listrik.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 className="font-bold text-slate-900 text-base mb-3">
+                  Area Layanan Terdekat Lainnya
+                </h3>
+                <div className="flex flex-col space-y-2">
+                  {Object.values(localSeoAreas)
+                    .filter((other) => other.slug !== area.slug)
+                    .slice(0, 7)
+                    .map((other) => (
+                      <Link
+                        key={other.slug}
+                        to={`/area-layanan/${other.slug}`}
+                        className="flex items-center justify-between text-xs font-semibold text-slate-700 hover:text-brand-blue py-1.5 px-2.5 rounded-lg hover:bg-sky-50 transition"
+                      >
+                        <span>Pengeboran &amp; Pompa {other.name}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                      </Link>
+                    ))}
+                </div>
+              </div>
             </div>
 
             {/* Bottom CTA Box */}

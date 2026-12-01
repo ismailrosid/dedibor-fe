@@ -34,7 +34,10 @@ const CATEGORY_MAP: Record<string, ServiceCategory> = {
 
 function mapBackendGalleryItem(item: BackendGalleryItem): GalleryItem {
   const images = item.images ?? [];
-  const mainImg = images.find((img) => img.is_main) ?? images[0];
+  const sorted = [...images]
+    .filter((img) => Boolean(img.image_url))
+    .sort((a, b) => Number(Boolean(b.is_main)) - Number(Boolean(a.is_main)));
+  const mainImg = sorted[0];
 
   return {
     id: String(item.id),
@@ -43,6 +46,10 @@ function mapBackendGalleryItem(item: BackendGalleryItem): GalleryItem {
     categoryName: item.category_name || item.category,
     location: item.location || 'Bogor, Jawa Barat',
     imageUrl: mainImg?.image_url || '',
+    images: sorted.map((img) => ({
+      url: img.image_url,
+      alt: img.alt_text || item.title,
+    })),
     desc: item.description || '',
     order: item.order,
     featured: Boolean(item.is_featured),

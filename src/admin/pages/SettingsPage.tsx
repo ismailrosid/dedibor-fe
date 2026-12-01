@@ -14,7 +14,7 @@ interface Setting {
 const DEFAULT_SETTINGS: Setting[] = [
   { key: 'company_name', label: 'Nama Perusahaan', value: 'DEDI BOR', type: 'text' },
   { key: 'tagline', label: 'Tagline', value: 'Pengeboran & Grounding Terpercaya', type: 'text' },
-  { key: 'phone', label: 'Nomor WhatsApp', value: '6281384334407', type: 'tel' },
+  { key: 'phone', label: 'Nomor WhatsApp', value: '6281383112047', type: 'tel' },
   { key: 'email', label: 'Email', value: '', type: 'email', placeholder: 'info@dedibor.com' },
   { key: 'address', label: 'Alamat', value: 'Kp. Pabuaran RT.02/RW.12 No.103, Cikeas Udik, Kec. Gn. Putri, Kab. Bogor 16456', type: 'textarea' },
   { key: 'operating_hours', label: 'Jam Operasional', value: 'Setiap Hari 07.00 - 17.00 WIB', type: 'text' },

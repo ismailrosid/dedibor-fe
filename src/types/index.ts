@@ -73,6 +73,7 @@ export interface GalleryItem {
   categoryName: string;
   location: string;
   imageUrl: string;
+  images?: { url: string; alt?: string }[];
   desc: string;
   order?: number;
   featured?: boolean;

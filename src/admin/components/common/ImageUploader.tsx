@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Upload, X, Loader2, Image as ImageIcon, ChevronUp, ChevronDown } from 'lucide-react';
 import { mediaService } from '../../services/mediaService';
+import { optimizeImageForUpload } from '../../../utils/imageProcessor';
 import type { UploadedFile } from '../../types/admin';
 import toast from 'react-hot-toast';
 
@@ -45,7 +46,8 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       for (let i = 0; i < previews.length; i++) {
         const idx = value.length + i;
         try {
-          const media = await mediaService.upload(previews[i].file!, previews[i].alt_text, (pct) => {
+          const optimizedFile = await optimizeImageForUpload(previews[i].file!);
+          const media = await mediaService.upload(optimizedFile, previews[i].alt_text, (pct) => {
             current = current.map((item, j) => (j === idx ? { ...item, progress: pct } : item));
             onChange(current);
           });

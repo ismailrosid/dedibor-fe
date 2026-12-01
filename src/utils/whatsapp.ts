@@ -2,7 +2,8 @@
  * Helper untuk menyusun URL WhatsApp dengan enkripsi teks pesan
  */
 export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
-  const cleanNumber = phoneNumber.replace(/[^0-9]/g, '');
+  const digits = phoneNumber.replace(/[^0-9]/g, '');
+  const cleanNumber = digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 
