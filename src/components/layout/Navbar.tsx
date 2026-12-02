@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ company }) => {
 
   const waConsultUrl = buildWhatsAppUrl(
     company.whatsappNumber,
-    'Halo DEDI BOR, saya ingin berkonsultasi mengenai layanan Anda. Mohon info lebih lanjut.'
+    'Halo DEDI BOR, saya mengunjungi website Anda dan ingin konsultasi layanan.'
   );
 
   return (

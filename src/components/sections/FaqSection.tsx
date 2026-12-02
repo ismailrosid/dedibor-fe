@@ -18,7 +18,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs, whatsappNumber }) 
 
   const waAskUrl = buildWhatsAppUrl(
     whatsappNumber,
-    'Halo DEDI BOR, saya ingin menanyakan informasi lebih lanjut mengenai layanan Anda.'
+    'Halo DEDI BOR, saya mengunjungi website Anda dan ingin konsultasi layanan.'
   );
 
   return (
