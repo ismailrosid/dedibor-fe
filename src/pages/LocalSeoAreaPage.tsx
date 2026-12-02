@@ -153,7 +153,7 @@ export const LocalSeoAreaPage: React.FC = () => {
 
   const waSpecificUrl = buildWhatsAppUrl(
     company.whatsappNumber,
-    `Halo DEDI BOR, saya ingin berkonsultasi mengenai jasa pengeboran sumur / grounding khusus untuk wilayah *${area.name}*. Mohon informasi estimasi kedalaman dan jadwal survei lokasi.`
+    `Halo DEDI BOR, saya ingin berkonsultasi mengenai layanan Anda (sumur bor / service pompa / instalasi) untuk wilayah *${area.name}*.`
   );
 
   return (

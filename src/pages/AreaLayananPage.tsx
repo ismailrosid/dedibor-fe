@@ -116,7 +116,7 @@ export const AreaLayananPage: React.FC = () => {
 
   const waLocationConsultUrl = buildWhatsAppUrl(
     company.whatsappNumber,
-    'Halo DEDI BOR, saya ingin berkonsultasi mengenai ketersediaan layanan pengeboran sumur / grounding untuk lokasi saya: [Sebutkan Kecamatan & Desa]. Mohon info jadwal survei.'
+    'Halo DEDI BOR, saya ingin berkonsultasi mengenai layanan untuk lokasi saya: [Sebutkan Kecamatan & Desa]. Mohon info jadwalnya.'
   );
 
   // Filter pencarian jika user mengetik

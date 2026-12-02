@@ -13,7 +13,7 @@ interface AreasSectionProps {
 export const AreasSection: React.FC<AreasSectionProps> = ({ mainRegions, whatsappNumber }) => {
   const waLocationConsultUrl = buildWhatsAppUrl(
     whatsappNumber,
-    'Halo DEDI BOR, saya ingin berkonsultasi mengenai ketersediaan layanan pengeboran sumur / grounding untuk proyek di lokasi saya: [Mohon sebutkan Kota / Kecamatan / Lokasi Proyek]. Apakah dapat dilayani?'
+    'Halo DEDI BOR, saya ingin menanyakan ketersediaan layanan untuk lokasi saya: [Mohon sebutkan Kota / Kecamatan / Lokasi Anda].'
   );
 
   return (

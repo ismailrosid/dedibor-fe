@@ -18,7 +18,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappNumb
     return () => clearTimeout(timer);
   }, []);
 
-  const defaultMessage = 'Halo DEDI BOR, saya mengunjungi website Anda dan ingin menanyakan jasa pengeboran sumur atau pompa air.';
+  const defaultMessage = 'Halo DEDI BOR, saya mengunjungi website Anda dan ingin berkonsultasi mengenai layanan yang tersedia.';
   const waUrl = buildWhatsAppUrl(whatsappNumber, defaultMessage);
 
   return (

@@ -52,7 +52,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ company }) => {
 
   const generalWaUrl = buildWhatsAppUrl(
     company.whatsappNumber,
-    'Halo DEDI BOR, saya ingin konsultasi jasa pengeboran air / grounding.'
+    'Halo DEDI BOR, saya ingin berkonsultasi mengenai layanan Anda. Mohon info lebih lanjut.'
   );
 
   return (

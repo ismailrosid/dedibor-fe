@@ -10,7 +10,7 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ company }) => {
   const waConsultUrl = buildWhatsAppUrl(
     company.whatsappNumber,
-    'Halo DEDI BOR, saya ingin berkonsultasi mengenai jasa pengeboran air / grounding system. Mohon info lebih lanjut.'
+    'Halo DEDI BOR, saya ingin berkonsultasi mengenai layanan Anda. Mohon info lebih lanjut.'
   );
 
   return (
